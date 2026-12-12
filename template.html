@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover"><title>曙光之桥 · 单机 5v5</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#06161b;color:#ffe4a4;font-family:'Microsoft YaHei',sans-serif;user-select:none;-webkit-user-select:none}canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;outline:none}div{position:fixed;inset:48% 0 auto;text-align:center;letter-spacing:.2em}</style></head>
+<body><div>曙光之桥　·　正在载入战场</div><canvas tabindex="0" aria-label="曙光之桥，单机对战。右键移动或攻击，Q W E R 施法，P 商店，Esc 暂停"></canvas>
+<!-- /*PROMPTS*/ -->
+<script>
+'use strict';
+const art=/*ART*/;
+const canvas=document.querySelector('canvas'), c=canvas.getContext('2d');
+let map,sprites,icons;
+Promise.all(art.map(src=>{let a=new Image();a.src=src;return a.decode().then(()=>a)})).then(arr=>{[map,sprites,icons]=arr;document.querySelector('div').remove();boot()});
+/*GAME*/
+</script></body></html>
