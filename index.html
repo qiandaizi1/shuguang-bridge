@@ -8,9 +8,9 @@
   <meta property="og:title" content="曙光之桥 · 5v5 单机对战">
   <meta property="og:description" content="操作蓝方雷霆法师霆岚，体验 5v5 单机推塔对战。">
   <meta property="og:image" content="./preview.jpg">
-  <link rel="preload" as="image" href="./map.png">
-  <link rel="preload" as="image" href="./units.png">
-  <link rel="preload" as="image" href="./hud.png">
+  <link rel="preload" as="image" href="./map.webp">
+  <link rel="preload" as="image" href="./units.webp">
+  <link rel="preload" as="image" href="./hud.webp">
   <style>
     *{box-sizing:border-box}
     body{margin:0;overflow:hidden;background:#06161b;color:#ffe4a4;font-family:'Microsoft YaHei',sans-serif;user-select:none;-webkit-user-select:none}
@@ -23,13 +23,19 @@
   <canvas tabindex="0" aria-label="曙光之桥，单机对战。右键移动或攻击，Q W E R 施法，P 商店，Esc 暂停"></canvas>
   <script>
     'use strict';
-    const art = ['./map.png', './units.png', './hud.png'];
+    const art = ['./map.webp', './units.webp', './hud.webp'];
     const canvas = document.querySelector('canvas'), c = canvas.getContext('2d');
     let map, sprites, icons;
+    let loadedCount = 0;
+    const loadingEl = document.querySelector('div');
     const artReady = Promise.all(art.map(src => {
       const a = new Image();
       a.src = src;
-      return a.decode().then(() => a);
+      return a.decode().then(() => {
+        loadedCount++;
+        if (loadingEl) loadingEl.textContent = '曙光之桥　·　正在载入战场 (' + loadedCount + '/' + art.length + ')';
+        return a;
+      });
     }));
   </script>
   <script src="./sim.js"></script>
